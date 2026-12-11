@@ -226,6 +226,35 @@ h1, h2, h3, p { margin-top: 0; }
 .resume-panel .text-link { margin-top: 3px; }
 .project-entry > img.project-entry-visual { display: block; width: 100%; height: 340px; min-height: 0; background: #e8e9df; object-fit: cover; }
 .project-video-link { min-height: 43px; gap: 12px; font-size: 11px; }
+.project-gallery { display: grid; grid-template-columns: 1.35fr .65fr; gap: 10px; min-height: 340px; }
+.project-gallery img { width: 100%; height: 100%; min-height: 0; display: block; object-fit: cover; background: #e8e9df; }
+.project-gallery-main { grid-row: span 2; }
+.project-entry-reverse .project-gallery { order: 2; }
+
+.memory-section { padding-block: 95px 105px; border-top: 1px solid var(--line); }
+.memory-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 30px; }
+.memory-heading h2 { margin: 12px 0 0; font-family: var(--display); font-size: clamp(38px, 4vw, 52px); font-weight: 600; letter-spacing: -.07em; line-height: 1.05; }
+.memory-heading h2 span { color: var(--green); font-family: var(--serif); font-style: italic; font-weight: 400; }
+.memory-status { min-width: 92px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 999px; }
+.memory-status span { color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
+.memory-status strong { color: var(--ink); font-family: var(--mono); font-size: 16px; }
+.memory-game { position: relative; min-height: 420px; padding: 24px; border: 1px solid #dfe1d7; background: #eeefe8; }
+.memory-grid { max-width: 760px; margin-inline: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.memory-card { position: relative; aspect-ratio: 1; border: 0; border-radius: 6px; background: transparent; cursor: pointer; perspective: 800px; }
+.memory-card-inner { position: absolute; inset: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.memory-card.is-flipped .memory-card-inner, .memory-card.is-matched .memory-card-inner { transform: rotateY(180deg); }
+.memory-card-face { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid #d7dacd; border-radius: 6px; backface-visibility: hidden; }
+.memory-card-back { background: var(--ink); color: var(--lime); font-family: var(--serif); font-size: clamp(22px, 4vw, 38px); }
+.memory-card-back::after { content: "N"; }
+.memory-card-front { background: var(--paper); color: var(--green); font-size: clamp(28px, 5vw, 46px); transform: rotateY(180deg); }
+.memory-card.is-matched .memory-card-front { border-color: #a9c56d; background: #e7f1c7; animation: memoryMatch .35s ease; }
+.memory-win { position: absolute; z-index: 2; inset: 24px; display: grid; place-content: center; justify-items: center; border: 1px solid #dfe1d7; background: rgba(247, 247, 242, .96); text-align: center; animation: memoryWin .35s ease; }
+.memory-win[hidden] { display: none; }
+.memory-win h3 { margin: 10px 0 8px; font-family: var(--display); font-size: clamp(28px, 5vw, 44px); letter-spacing: -.06em; }
+.memory-win p:not(.eyebrow) { margin-bottom: 18px; color: var(--muted); }
+.memory-win p strong { color: var(--green); }
+@keyframes memoryMatch { 50% { transform: rotateY(180deg) scale(1.07); } }
+@keyframes memoryWin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
 
 a:focus-visible, button:focus-visible { outline: 3px solid #d18d6a; outline-offset: 4px; }
 
@@ -322,6 +351,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d18d6a; outline-offs
   .resume-panel-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
   .resume-panel h3 { font-size: 26px; }
   .project-entry > img.project-entry-visual { height: 250px; }
+  .project-gallery { grid-template-columns: 1fr 1fr; min-height: 250px; }
+  .project-gallery-main { grid-row: auto; }
+  .project-entry-reverse .project-gallery { order: 0; }
+  .memory-section { padding-block: 70px 75px; }
+  .memory-heading { align-items: flex-start; flex-direction: column; }
+  .memory-game { min-height: 340px; padding: 14px; }
+  .memory-grid { gap: 7px; }
   .projects-note-inner { min-height: 82px; gap: 10px; }
   .projects-note-inner p { max-width: 220px; font-size: 11px; line-height: 1.6; }
   .note-index { font-size: 7px; }

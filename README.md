@@ -5,8 +5,8 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 ## Pages
 
 - `index.html` — Introduction, profile image, and featured projects
-- `about.html` — Interactive resume tabs for education, skills, creative interests, and teamwork
-- `projects.html` — Logic Gates, Hour of Code, and LEGO Mindstorms EV3 projects
+- `about.html` — Personal information and a Memory Card Match side quest
+- `projects.html` — Multi-photo galleries for Logic Gates, Hour of Code, and LEGO Mindstorms EV3 projects
 
 ## Project structure
 
@@ -19,10 +19,13 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 │   └── styles.css
 ├── images/
 │   ├── hourofcode.jpg
+│   ├── hourofcode2.jpeg
 │   ├── mark.svg
 │   ├── profile.jpg
 │   ├── project1.jpg
-│   └── robotics.jpg
+│   ├── project2.jpeg
+│   ├── robotics.jpg
+│   └── robotics2.jpeg
 └── js/
     └── main.js
 ```
@@ -31,7 +34,7 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 
 No build tools or dependencies are required. Open `index.html` in a browser, or serve the project directory with any static file server.
 
-The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, current-year footer, and resume tabs with a +10 curiosity bonus for exploring each section. The JPGs in `images/` are replaceable visual placeholders. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
+The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, personal tabs, and an accessible Memory Card Match game with a +10 bonus celebration. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
 
 ## Customize
 
