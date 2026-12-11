@@ -74,55 +74,64 @@
       </div>
     </section>
 
-    <section class="memory-section">
+    <section class="gamified-section" data-gamified-resume>
       <div class="container">
-        <div class="memory-heading">
+        <div class="gamified-heading">
           <div>
-            <p class="eyebrow">Side quest · +10 bonus</p>
-            <h2>Memory Card<br><span>Match</span></h2>
+            <p class="eyebrow">Interactive resume · Side quests</p>
+            <h2>Level up<br><span>your knowledge.</span></h2>
           </div>
-          <div class="memory-status" aria-live="polite">
-            <span>Moves</span>
-            <strong data-memory-moves>0</strong>
+          <div class="gamified-level" aria-live="polite">
+            <span>Current level</span>
+            <strong data-resume-level>Level 1</strong>
+            <em data-resume-xp>0 / 100 XP</em>
           </div>
         </div>
-        <div class="memory-game" data-memory-game>
-          <div class="memory-progress-wrap">
-            <div class="memory-progress-label"><span>Resume achievements</span><strong data-memory-achievement-count>0 / 5</strong></div>
-            <div class="memory-progress" role="progressbar" aria-label="Resume achievements unlocked" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" data-memory-progress>
-              <span data-memory-progress-bar></span>
-            </div>
+        <div class="xp-progress-wrap">
+          <div class="xp-progress-label"><span>Quest progress</span><strong data-resume-progress-count>0 / 4 quests</strong></div>
+          <div class="xp-progress" role="progressbar" aria-label="Gamified resume level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-resume-progress>
+            <span data-resume-progress-bar></span>
           </div>
-          <div class="memory-grid" data-memory-grid aria-label="Memory card game"></div>
-          <div class="memory-achievements" data-memory-achievements aria-live="polite">
-            <article class="achievement-card" data-achievement="education">
-              <span class="achievement-icon" aria-hidden="true">01</span>
-              <div><h3>ADA University CS Student</h3><p>Computer Science student at ADA University</p></div>
-            </article>
-            <article class="achievement-card" data-achievement="skills">
-              <span class="achievement-icon" aria-hidden="true">02</span>
-              <div><h3>Technical Skills</h3><p>HTML, CSS, JavaScript &amp; Logic Gates</p></div>
-            </article>
-            <article class="achievement-card" data-achievement="mentor">
-              <span class="achievement-icon" aria-hidden="true">03</span>
-              <div><h3>Hour of Code Mentor</h3><p>Supported coding learning at School No. 157</p></div>
-            </article>
-            <article class="achievement-card" data-achievement="robotics">
-              <span class="achievement-icon" aria-hidden="true">04</span>
-              <div><h3>Robotics Teamwork</h3><p>Built and tested an EV3 line-follower project</p></div>
-            </article>
-            <article class="achievement-card" data-achievement="hobbies">
-              <span class="achievement-icon" aria-hidden="true">05</span>
-              <div><h3>Creative Hobbies</h3><p>Music &amp; Drawing</p></div>
-            </article>
-          </div>
-          <div class="memory-win" data-memory-win hidden>
-            <p class="eyebrow">All pairs found</p>
-            <h3>You matched them all!</h3>
-            <p class="bonus-badge"><strong>+10 Bonus Unlocked</strong></p>
-            <p>Complete in <span data-memory-final-moves>0</span> moves.</p>
-            <button class="button button-dark" type="button" data-memory-reset>Play again <span aria-hidden="true">↻</span></button>
-          </div>
+        </div>
+
+        <div class="resume-quests" aria-label="Interactive resume quests">
+          <button class="resume-quest" type="button" data-quest="education" aria-expanded="false">
+            <span class="quest-number">01</span>
+            <span class="quest-copy"><strong>Education Quest</strong><em>ADA University · Computer Science</em></span>
+            <span class="quest-xp">+25 XP</span>
+            <span class="quest-detail" hidden>I am building a foundation in programming, logic, hardware, and problem-solving as a Computer Science student at ADA University.</span>
+          </button>
+          <button class="resume-quest" type="button" data-quest="skills" aria-expanded="false">
+            <span class="quest-number">02</span>
+            <span class="quest-copy"><strong>Technical Skills Quest</strong><em>HTML · CSS · JavaScript · Logic Gates</em></span>
+            <span class="quest-xp">+25 XP</span>
+            <span class="quest-detail" hidden>I turn ideas into working experiences with HTML, CSS, JavaScript, MakeCode, and digital logic.</span>
+          </button>
+          <button class="resume-quest" type="button" data-quest="teamwork" aria-expanded="false">
+            <span class="quest-number">03</span>
+            <span class="quest-copy"><strong>Projects &amp; Teamwork Quest</strong><em>Hour of Code · Robotics</em></span>
+            <span class="quest-xp">+25 XP</span>
+            <span class="quest-detail" hidden>I supported an Hour of Code at School No. 157 and contributed teamwork, testing, and documentation to a LEGO Mindstorms EV3 project.</span>
+          </button>
+          <button class="resume-quest" type="button" data-quest="creative" aria-expanded="false">
+            <span class="quest-number">04</span>
+            <span class="quest-copy"><strong>Creative Side Quest</strong><em>Music · Drawing</em></span>
+            <span class="quest-xp">+25 XP</span>
+            <span class="quest-detail" hidden>Drawing and listening to music help me recharge, stay creative, and find fresh inspiration.</span>
+          </button>
+        </div>
+
+        <div class="achievement-badges" aria-label="Unlocked achievements">
+          <article class="achievement-badge" data-badge="education"><span aria-hidden="true">CS</span><div><strong>ADA University Explorer</strong><p>Education quest</p></div></article>
+          <article class="achievement-badge" data-badge="skills"><span aria-hidden="true">&lt;/&gt;</span><div><strong>Code Builder</strong><p>Technical skills quest</p></div></article>
+          <article class="achievement-badge" data-badge="teamwork"><span aria-hidden="true">EV3</span><div><strong>Teamwork Achiever</strong><p>Projects &amp; teamwork quest</p></div></article>
+          <article class="achievement-badge" data-badge="creative"><span aria-hidden="true">♪✦</span><div><strong>Creative Spirit</strong><p>Creative side quest</p></div></article>
+          <article class="achievement-badge master-badge" data-badge="master"><span aria-hidden="true">+10</span><div><strong>+10 Gamified Resume Master</strong><p>Complete all four quests</p></div></article>
+        </div>
+
+        <div class="achievement-toast" role="status" aria-live="polite" data-achievement-toast hidden>
+          <span data-toast-icon>✦</span>
+          <div><small>Achievement unlocked</small><strong data-toast-title>Quest complete</strong></div>
         </div>
       </div>
     </section>

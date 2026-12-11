@@ -64,123 +64,78 @@ if (resumeTabs) {
   });
 }
 
-const memoryGame = document.querySelector("[data-memory-game]");
+const gamifiedResume = document.querySelector("[data-gamified-resume]");
 
-if (memoryGame) {
-  const grid = memoryGame.querySelector("[data-memory-grid]");
-  const movesLabel = document.querySelector("[data-memory-moves]");
-  const winPanel = memoryGame.querySelector("[data-memory-win]");
-  const finalMoves = memoryGame.querySelector("[data-memory-final-moves]");
-  const resetButton = memoryGame.querySelector("[data-memory-reset]");
-  const achievements = [
-    { key: "education", symbol: "✦" },
-    { key: "skills", symbol: "⌘" },
-    { key: "mentor", symbol: "♫" },
-    { key: "robotics", symbol: "◆" },
-    { key: "hobbies", symbol: "✿" }
-  ];
-  const achievementCount = memoryGame.querySelector("[data-memory-achievement-count]");
-  const achievementProgress = memoryGame.querySelector("[data-memory-progress]");
-  const achievementProgressBar = memoryGame.querySelector("[data-memory-progress-bar]");
-  const achievementCards = Array.from(memoryGame.querySelectorAll("[data-achievement]"));
-  let flippedCards = [];
-  let moves = 0;
-  let matchedPairs = 0;
-  let locked = false;
+if (gamifiedResume) {
+  const quests = Array.from(gamifiedResume.querySelectorAll("[data-quest]"));
+  const badges = Array.from(gamifiedResume.querySelectorAll("[data-badge]"));
+  const levelLabel = gamifiedResume.querySelector("[data-resume-level]");
+  const xpLabel = gamifiedResume.querySelector("[data-resume-xp]");
+  const progressCount = gamifiedResume.querySelector("[data-resume-progress-count]");
+  const progressBar = gamifiedResume.querySelector("[data-resume-progress]");
+  const progressFill = gamifiedResume.querySelector("[data-resume-progress-bar]");
+  const toast = gamifiedResume.querySelector("[data-achievement-toast]");
+  const toastIcon = gamifiedResume.querySelector("[data-toast-icon]");
+  const toastTitle = gamifiedResume.querySelector("[data-toast-title]");
+  const badgeNames = {
+    education: ["CS", "ADA University Explorer"],
+    skills: ["</>", "Code Builder"],
+    teamwork: ["EV3", "Teamwork Achiever"],
+    creative: ["♪✦", "Creative Spirit"]
+  };
+  let xp = 0;
+  let completed = 0;
+  let toastTimer;
 
-  const shuffle = (items) => {
-    const shuffled = [...items];
-    for (let index = shuffled.length - 1; index > 0; index -= 1) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
-    }
-    return shuffled;
+  const showToast = (icon, title) => {
+    toastIcon.textContent = icon;
+    toastTitle.textContent = title;
+    toast.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.hidden = true;
+    }, 3200);
   };
 
-  const resetGame = () => {
-    flippedCards = [];
-    moves = 0;
-    matchedPairs = 0;
-    locked = false;
-    movesLabel.textContent = "0";
-    achievementCount.textContent = "0 / 5";
-    achievementProgress.setAttribute("aria-valuenow", "0");
-    achievementProgressBar.style.width = "0";
-    achievementCards.forEach((card) => card.classList.remove("is-unlocked"));
-    winPanel.hidden = true;
-    grid.innerHTML = "";
+  quests.forEach((quest) => {
+    quest.addEventListener("click", () => {
+      const isComplete = quest.classList.contains("is-complete");
+      const detail = quest.querySelector(".quest-detail");
+      const willExpand = quest.getAttribute("aria-expanded") !== "true";
 
-    const cards = achievements.flatMap((achievement) => [
-      { symbol: achievement.symbol, achievement: achievement.key },
-      { symbol: achievement.symbol, achievement: achievement.key }
-    ]);
+      quests.forEach((otherQuest) => {
+        if (otherQuest !== quest) {
+          otherQuest.setAttribute("aria-expanded", "false");
+          otherQuest.querySelector(".quest-detail").hidden = true;
+        }
+      });
 
-    shuffle(cards).forEach((cardData, index) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "memory-card";
-      card.dataset.symbol = cardData.symbol;
-      card.dataset.achievement = cardData.achievement;
-      card.setAttribute("aria-label", `Hidden memory card ${index + 1}`);
-      card.innerHTML = '<span class="memory-card-inner"><span class="memory-card-face memory-card-back"></span><span class="memory-card-face memory-card-front" aria-hidden="true"></span></span>';
-      card.querySelector(".memory-card-front").textContent = cardData.symbol;
-      grid.appendChild(card);
+      quest.setAttribute("aria-expanded", String(willExpand));
+      detail.hidden = !willExpand;
+
+      if (!isComplete) {
+        quest.classList.add("is-complete");
+        completed += 1;
+        xp = completed * 25;
+        const level = Math.min(completed + 1, 4);
+        const badgeKey = quest.dataset.quest;
+        const badge = badges.find((item) => item.dataset.badge === badgeKey);
+
+        levelLabel.textContent = `Level ${level}`;
+        xpLabel.textContent = `${xp} / 100 XP`;
+        progressCount.textContent = `${completed} / 4 quests`;
+        progressBar.setAttribute("aria-valuenow", String(xp));
+        progressFill.style.width = `${xp}%`;
+        if (badge) badge.classList.add("is-unlocked");
+
+        showToast(...badgeNames[badgeKey]);
+
+        if (completed === 4) {
+          const masterBadge = badges.find((item) => item.dataset.badge === "master");
+          masterBadge.classList.add("is-unlocked");
+          window.setTimeout(() => showToast("+10", "+10 Gamified Resume Master"), 350);
+        }
+      }
     });
-  };
-
-  const unlockAchievement = (achievementKey) => {
-    const achievementCard = achievementCards.find((card) => card.dataset.achievement === achievementKey);
-    if (!achievementCard || achievementCard.classList.contains("is-unlocked")) return;
-
-    achievementCard.classList.add("is-unlocked");
-    matchedPairs += 1;
-    achievementCount.textContent = `${matchedPairs} / ${achievements.length}`;
-    achievementProgress.setAttribute("aria-valuenow", String(matchedPairs));
-    achievementProgressBar.style.width = `${(matchedPairs / achievements.length) * 100}%`;
-
-    if (matchedPairs === achievements.length) finishGame();
-  };
-
-  const finishGame = () => {
-    finalMoves.textContent = String(moves);
-    winPanel.hidden = false;
-  };
-
-  grid.addEventListener("click", (event) => {
-    const card = event.target.closest(".memory-card");
-    if (!card || locked || card.classList.contains("is-flipped") || card.classList.contains("is-matched")) return;
-
-    card.classList.add("is-flipped");
-    card.setAttribute("aria-label", `Card showing ${card.dataset.symbol}`);
-    flippedCards.push(card);
-
-    if (flippedCards.length !== 2) return;
-
-    moves += 1;
-    movesLabel.textContent = String(moves);
-    const [first, second] = flippedCards;
-
-    if (first.dataset.symbol === second.dataset.symbol) {
-      first.classList.add("is-matched");
-      second.classList.add("is-matched");
-      first.disabled = true;
-      second.disabled = true;
-      flippedCards = [];
-      unlockAchievement(first.dataset.achievement);
-      return;
-    }
-
-    locked = true;
-    window.setTimeout(() => {
-      first.classList.remove("is-flipped");
-      second.classList.remove("is-flipped");
-      first.setAttribute("aria-label", "Hidden memory card");
-      second.setAttribute("aria-label", "Hidden memory card");
-      flippedCards = [];
-      locked = false;
-    }, 750);
   });
-
-  resetButton.addEventListener("click", resetGame);
-  resetGame();
 }
