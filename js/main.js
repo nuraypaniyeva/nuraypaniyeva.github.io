@@ -64,78 +64,207 @@ if (resumeTabs) {
   });
 }
 
-const gamifiedResume = document.querySelector("[data-gamified-resume]");
+const ticTacToe = document.querySelector("[data-tic-tac-toe]");
 
-if (gamifiedResume) {
-  const quests = Array.from(gamifiedResume.querySelectorAll("[data-quest]"));
-  const badges = Array.from(gamifiedResume.querySelectorAll("[data-badge]"));
-  const levelLabel = gamifiedResume.querySelector("[data-resume-level]");
-  const xpLabel = gamifiedResume.querySelector("[data-resume-xp]");
-  const progressCount = gamifiedResume.querySelector("[data-resume-progress-count]");
-  const progressBar = gamifiedResume.querySelector("[data-resume-progress]");
-  const progressFill = gamifiedResume.querySelector("[data-resume-progress-bar]");
-  const toast = gamifiedResume.querySelector("[data-achievement-toast]");
-  const toastIcon = gamifiedResume.querySelector("[data-toast-icon]");
-  const toastTitle = gamifiedResume.querySelector("[data-toast-title]");
-  const badgeNames = {
-    education: ["CS", "ADA University Explorer"],
-    skills: ["</>", "Code Builder"],
-    teamwork: ["EV3", "Teamwork Achiever"],
-    creative: ["♪✦", "Creative Spirit"]
-  };
-  let xp = 0;
-  let completed = 0;
+if (ticTacToe) {
+  const cells = Array.from(ticTacToe.querySelectorAll("[data-cell]"));
+  const board = ticTacToe.querySelector("[data-ttt-board]");
+  const message = ticTacToe.querySelector("[data-ttt-message]");
+  const resetButton = ticTacToe.querySelector("[data-ttt-reset]");
+  const statusLabel = ticTacToe.querySelector("[data-ttt-status]");
+  const countLabel = ticTacToe.querySelector("[data-ttt-count]");
+  const progressCount = ticTacToe.querySelector("[data-ttt-progress-count]");
+  const progressBar = ticTacToe.querySelector("[data-ttt-progress]");
+  const progressFill = ticTacToe.querySelector("[data-ttt-progress-bar]");
+  const achievements = Array.from(ticTacToe.querySelectorAll("[data-achievement]:not([data-achievement='master'])"));
+  const masterBadge = ticTacToe.querySelector("[data-achievement='master']");
+  const toast = ticTacToe.querySelector("[data-achievement-toast]");
+  const toastIcon = ticTacToe.querySelector("[data-toast-icon]");
+  const toastTitle = ticTacToe.querySelector("[data-toast-title]");
+  const achievementNames = [
+    "ADA University CS Student",
+    "Hardware & Logic Gates Builder",
+    "Hour of Code Mentor",
+    "Robotics & Creative Soul"
+  ];
+  const wins = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6]
+  ];
+  let state = Array(9).fill("");
+  let unlocked = 0;
+  let roundLocked = false;
+  let aiThinking = false;
   let toastTimer;
 
-  const showToast = (icon, title) => {
-    toastIcon.textContent = icon;
+  const showToast = (title) => {
     toastTitle.textContent = title;
     toast.hidden = false;
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toast.hidden = true;
-    }, 3200);
+    }, 3400);
   };
 
-  quests.forEach((quest) => {
-    quest.addEventListener("click", () => {
-      const isComplete = quest.classList.contains("is-complete");
-      const detail = quest.querySelector(".quest-detail");
-      const willExpand = quest.getAttribute("aria-expanded") !== "true";
+  const getWinner = (testState) => {
+    for (const line of wins) {
+      const [a, b, c] = line;
+      if (testState[a] && testState[a] === testState[b] && testState[a] === testState[c]) {
+        return { mark: testState[a], line };
+      }
+    }
+    return null;
+  };
 
-      quests.forEach((otherQuest) => {
-        if (otherQuest !== quest) {
-          otherQuest.setAttribute("aria-expanded", "false");
-          otherQuest.querySelector(".quest-detail").hidden = true;
+  const updateProgress = () => {
+    countLabel.textContent = `${unlocked} / 4`;
+    progressCount.textContent = `${unlocked} / 4 unlocked`;
+    progressBar.setAttribute("aria-valuenow", String(unlocked));
+    progressFill.style.width = `${unlocked * 25}%`;
+  };
+
+  const unlockNext = (result) => {
+    if (unlocked >= 4) return;
+
+    const achievement = achievements[unlocked];
+    achievement.classList.add("is-unlocked");
+    toastIcon.textContent = ["CS", "⚙", "♫", "EV3"][unlocked];
+    unlocked += 1;
+    updateProgress();
+    showToast(achievementNames[unlocked - 1]);
+
+    if (unlocked === 4) {
+      masterBadge.classList.add("is-unlocked");
+      window.setTimeout(() => {
+        toastIcon.textContent = "+10";
+        showToast("+10 Gamified Bonus");
+      }, 500);
+    }
+  };
+
+  const finishRound = (result) => {
+    roundLocked = true;
+    aiThinking = false;
+    cells.forEach((cell) => { cell.disabled = true; });
+
+    if (result && result.mark === "X") {
+      message.textContent = "You win! Brilliant move.";
+      statusLabel.textContent = "Round won";
+      result.line.forEach((index) => cells[index].classList.add("is-win"));
+    } else if (result && result.mark === "O") {
+      message.textContent = "The computer wins. Ready for a rematch?";
+      statusLabel.textContent = "AI wins";
+      result.line.forEach((index) => cells[index].classList.add("is-win"));
+    } else {
+      message.textContent = "It's a draw. Nicely played.";
+      statusLabel.textContent = "Draw";
+    }
+
+    unlockNext(result);
+  };
+
+  const minimax = (testState, maximizing) => {
+    const winner = getWinner(testState);
+    if (winner) return winner.mark === "O" ? 10 : -10;
+    if (testState.every(Boolean)) return 0;
+
+    if (maximizing) {
+      let best = -Infinity;
+      testState.forEach((value, index) => {
+        if (!value) {
+          testState[index] = "O";
+          best = Math.max(best, minimax(testState, false));
+          testState[index] = "";
+        }
+      });
+      return best;
+    }
+
+    let best = Infinity;
+    testState.forEach((value, index) => {
+      if (!value) {
+        testState[index] = "X";
+        best = Math.min(best, minimax(testState, true));
+        testState[index] = "";
+      }
+    });
+    return best;
+  };
+
+  const aiMove = () => {
+    aiThinking = true;
+    statusLabel.textContent = "AI thinking";
+    message.textContent = "Computer is thinking...";
+
+    window.setTimeout(() => {
+      let bestScore = -Infinity;
+      let move = -1;
+      state.forEach((value, index) => {
+        if (!value) {
+          state[index] = "O";
+          const score = minimax(state, false);
+          state[index] = "";
+          if (score > bestScore) {
+            bestScore = score;
+            move = index;
+          }
         }
       });
 
-      quest.setAttribute("aria-expanded", String(willExpand));
-      detail.hidden = !willExpand;
+      if (move >= 0) {
+        state[move] = "O";
+        cells[move].textContent = "O";
+        cells[move].classList.add("is-o");
+        cells[move].setAttribute("aria-label", `Square ${move + 1}: O`);
+      }
 
-      if (!isComplete) {
-        quest.classList.add("is-complete");
-        completed += 1;
-        xp = completed * 25;
-        const level = Math.min(completed + 1, 4);
-        const badgeKey = quest.dataset.quest;
-        const badge = badges.find((item) => item.dataset.badge === badgeKey);
+      aiThinking = false;
+      const winner = getWinner(state);
+      if (winner || state.every(Boolean)) {
+        finishRound(winner);
+      } else {
+        statusLabel.textContent = "Your turn";
+        message.textContent = "Your turn. Place an X.";
+        cells.forEach((cell, index) => {
+          cell.disabled = Boolean(state[index]);
+        });
+      }
+    }, 420);
+  };
 
-        levelLabel.textContent = `Level ${level}`;
-        xpLabel.textContent = `${xp} / 100 XP`;
-        progressCount.textContent = `${completed} / 4 quests`;
-        progressBar.setAttribute("aria-valuenow", String(xp));
-        progressFill.style.width = `${xp}%`;
-        if (badge) badge.classList.add("is-unlocked");
+  const resetRound = () => {
+    state = Array(9).fill("");
+    roundLocked = false;
+    aiThinking = false;
+    statusLabel.textContent = "Your turn";
+    message.textContent = "You are X. Make your move.";
+    cells.forEach((cell, index) => {
+      cell.textContent = "";
+      cell.disabled = false;
+      cell.className = "ttt-cell";
+      cell.setAttribute("aria-label", `Square ${index + 1}: empty`);
+    });
+  };
 
-        showToast(...badgeNames[badgeKey]);
+  cells.forEach((cell, index) => {
+    cell.addEventListener("click", () => {
+      if (roundLocked || aiThinking || state[index]) return;
+      state[index] = "X";
+      cell.textContent = "X";
+      cell.classList.add("is-x");
+      cell.disabled = true;
+      cell.setAttribute("aria-label", `Square ${index + 1}: X`);
 
-        if (completed === 4) {
-          const masterBadge = badges.find((item) => item.dataset.badge === "master");
-          masterBadge.classList.add("is-unlocked");
-          window.setTimeout(() => showToast("+10", "+10 Gamified Resume Master"), 350);
-        }
+      const winner = getWinner(state);
+      if (winner || state.every(Boolean)) {
+        finishRound(winner);
+      } else {
+        aiMove();
       }
     });
   });
+
+  resetButton.addEventListener("click", resetRound);
+  updateProgress();
 }

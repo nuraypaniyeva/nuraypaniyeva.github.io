@@ -33,7 +33,7 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 
 No build tools or dependencies are required. Open `index.html` in a browser, or serve the project directory with any static file server.
 
-The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, personal tabs, XP quests, achievement badges, and the +10 Gamified Resume Master celebration. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
+The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, personal tabs, Tic-Tac-Toe AI, achievement badges, and the +10 Gamified Bonus celebration. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
 
 ## Customize
 

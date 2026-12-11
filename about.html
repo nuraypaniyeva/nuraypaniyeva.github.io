@@ -74,59 +74,68 @@
       </div>
     </section>
 
-    <section class="gamified-section" data-gamified-resume>
+    <section class="gamified-section" data-tic-tac-toe>
       <div class="container">
         <div class="gamified-heading">
           <div>
-            <p class="eyebrow">Interactive resume · Side quests</p>
-            <h2>Level up<br><span>your knowledge.</span></h2>
+            <p class="eyebrow">Interactive resume · Tic-Tac-Toe</p>
+            <h2>Play me.<br><span>Unlock my story.</span></h2>
           </div>
           <div class="gamified-level" aria-live="polite">
-            <span>Current level</span>
-            <strong data-resume-level>Level 1</strong>
-            <em data-resume-xp>0 / 100 XP</em>
+            <span>Achievements</span>
+            <strong data-ttt-count>0 / 4</strong>
+            <em data-ttt-status>Your turn · X</em>
           </div>
         </div>
         <div class="xp-progress-wrap">
-          <div class="xp-progress-label"><span>Quest progress</span><strong data-resume-progress-count>0 / 4 quests</strong></div>
-          <div class="xp-progress" role="progressbar" aria-label="Gamified resume level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-resume-progress>
-            <span data-resume-progress-bar></span>
+          <div class="xp-progress-label"><span>Achievement progress</span><strong data-ttt-progress-count>0 / 4 unlocked</strong></div>
+          <div class="xp-progress" role="progressbar" aria-label="Tic-Tac-Toe achievement progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-ttt-progress>
+            <span data-ttt-progress-bar></span>
           </div>
         </div>
 
-        <div class="resume-quests" aria-label="Interactive resume quests">
-          <button class="resume-quest" type="button" data-quest="education" aria-expanded="false">
-            <span class="quest-number">01</span>
-            <span class="quest-copy"><strong>Education Quest</strong><em>ADA University · Computer Science</em></span>
-            <span class="quest-xp">+25 XP</span>
-            <span class="quest-detail" hidden>I am building a foundation in programming, logic, hardware, and problem-solving as a Computer Science student at ADA University.</span>
-          </button>
-          <button class="resume-quest" type="button" data-quest="skills" aria-expanded="false">
-            <span class="quest-number">02</span>
-            <span class="quest-copy"><strong>Technical Skills Quest</strong><em>HTML · CSS · JavaScript · Logic Gates</em></span>
-            <span class="quest-xp">+25 XP</span>
-            <span class="quest-detail" hidden>I turn ideas into working experiences with HTML, CSS, JavaScript, MakeCode, and digital logic.</span>
-          </button>
-          <button class="resume-quest" type="button" data-quest="teamwork" aria-expanded="false">
-            <span class="quest-number">03</span>
-            <span class="quest-copy"><strong>Projects &amp; Teamwork Quest</strong><em>Hour of Code · Robotics</em></span>
-            <span class="quest-xp">+25 XP</span>
-            <span class="quest-detail" hidden>I supported an Hour of Code at School No. 157 and contributed teamwork, testing, and documentation to a LEGO Mindstorms EV3 project.</span>
-          </button>
-          <button class="resume-quest" type="button" data-quest="creative" aria-expanded="false">
-            <span class="quest-number">04</span>
-            <span class="quest-copy"><strong>Creative Side Quest</strong><em>Music · Drawing</em></span>
-            <span class="quest-xp">+25 XP</span>
-            <span class="quest-detail" hidden>Drawing and listening to music help me recharge, stay creative, and find fresh inspiration.</span>
-          </button>
-        </div>
+        <div class="ttt-layout">
+          <div class="ttt-game">
+            <div class="ttt-score" aria-live="polite">
+              <span>You</span><strong>X</strong><i>VS</i><strong>O</strong><span>AI</span>
+            </div>
+            <div class="ttt-board" role="grid" aria-label="Tic-Tac-Toe board" data-ttt-board>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="0" aria-label="Top left"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="1" aria-label="Top center"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="2" aria-label="Top right"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="3" aria-label="Middle left"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="4" aria-label="Middle center"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="5" aria-label="Middle right"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="6" aria-label="Bottom left"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="7" aria-label="Bottom center"></button>
+              <button type="button" role="gridcell" class="ttt-cell" data-cell="8" aria-label="Bottom right"></button>
+            </div>
+            <p class="ttt-message" data-ttt-message aria-live="polite">You are X. Make your move.</p>
+            <button class="button button-dark ttt-reset" type="button" data-ttt-reset>New round <span aria-hidden="true">↻</span></button>
+          </div>
 
-        <div class="achievement-badges" aria-label="Unlocked achievements">
-          <article class="achievement-badge" data-badge="education"><span aria-hidden="true">CS</span><div><strong>ADA University Explorer</strong><p>Education quest</p></div></article>
-          <article class="achievement-badge" data-badge="skills"><span aria-hidden="true">&lt;/&gt;</span><div><strong>Code Builder</strong><p>Technical skills quest</p></div></article>
-          <article class="achievement-badge" data-badge="teamwork"><span aria-hidden="true">EV3</span><div><strong>Teamwork Achiever</strong><p>Projects &amp; teamwork quest</p></div></article>
-          <article class="achievement-badge" data-badge="creative"><span aria-hidden="true">♪✦</span><div><strong>Creative Spirit</strong><p>Creative side quest</p></div></article>
-          <article class="achievement-badge master-badge" data-badge="master"><span aria-hidden="true">+10</span><div><strong>+10 Gamified Resume Master</strong><p>Complete all four quests</p></div></article>
+          <div class="ttt-achievements" aria-label="Tic-Tac-Toe achievements">
+            <article class="achievement-badge" data-achievement="0">
+              <span aria-hidden="true">CS</span>
+              <div><strong>ADA University CS Student</strong><p>Computer Science student at ADA University</p></div>
+            </article>
+            <article class="achievement-badge" data-achievement="1">
+              <span aria-hidden="true">⚙</span>
+              <div><strong>Hardware &amp; Logic Gates Builder</strong><p>AND-gate circuits, transistors &amp; breadboards</p></div>
+            </article>
+            <article class="achievement-badge" data-achievement="2">
+              <span aria-hidden="true">♫</span>
+              <div><strong>Hour of Code Mentor</strong><p>Microsoft MakeCode session at School No. 157</p></div>
+            </article>
+            <article class="achievement-badge" data-achievement="3">
+              <span aria-hidden="true">EV3</span>
+              <div><strong>Robotics &amp; Creative Soul</strong><p>EV3 teamwork, music &amp; drawing</p></div>
+            </article>
+            <article class="achievement-badge master-badge" data-achievement="master">
+              <span aria-hidden="true">+10</span>
+              <div><strong>+10 Gamified Bonus</strong><p>Unlock all four achievements</p></div>
+            </article>
+          </div>
         </div>
 
         <div class="achievement-toast" role="status" aria-live="polite" data-achievement-toast hidden>
