@@ -23,7 +23,7 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 │   ├── hourofcode2.jpeg
 │   ├── mark.svg
 │   ├── profile.jpg
-│   ├── project2.jpeg
+│   ├── new_project1.jpeg
 │   ├── robotics.jpg
 │   └── robotics2.jpeg
 └── js/
