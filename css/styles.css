@@ -231,7 +231,15 @@ h1, h2, h3, p { margin-top: 0; }
 .project-gallery-main { grid-row: span 2; }
 .project-entry-reverse .project-gallery { order: 2; }
 
-.campus-section { position: relative; padding-block: 95px 105px; border-top: 1px solid var(--line); }
+.brick-section { position: relative; padding-block: 95px 105px; border-top: 1px solid var(--line); background: #101713; color: #edf9ed; }
+.brick-section .eyebrow { color: #8da69a; }
+.brick-section .gamified-heading h2 span { color: #5effa1; }
+.brick-section .gamified-level { border-color: #2a4034; background: #151f19; }
+.brick-section .gamified-level strong { color: #5effa1; }
+.brick-section .xp-progress-label { color: #91a69b; }
+.brick-section .xp-progress-label strong { color: #edf9ed; }
+.brick-section .xp-progress { background: #26372e; }
+.brick-section .xp-progress span { background: linear-gradient(90deg, #27d985, #63ffb1); box-shadow: 0 0 14px #27d985; }
 .gamified-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 30px; }
 .gamified-heading h2 { margin: 12px 0 0; font-family: var(--display); font-size: clamp(38px, 4vw, 52px); font-weight: 600; letter-spacing: -.07em; line-height: 1.05; }
 .gamified-heading h2 span { color: var(--green); font-family: var(--serif); font-style: italic; font-weight: 400; }
@@ -243,36 +251,35 @@ h1, h2, h3, p { margin-top: 0; }
 .xp-progress-label strong { color: var(--ink); }
 .xp-progress { height: 9px; overflow: hidden; border-radius: 99px; background: #dfe2d7; }
 .xp-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .45s ease; }
-.campus-layout { display: grid; grid-template-columns: minmax(380px, 1.45fr) minmax(260px, .55fr); align-items: start; gap: 18px; }
-.campus-game { min-width: 0; padding: 12px; border: 1px solid #dfe1d7; background: #eeefe8; }
-.campus-canvas { width: 100%; height: auto; display: block; border: 1px solid #d0d4c5; background: #b8c79f; image-rendering: pixelated; cursor: crosshair; }
-.campus-hint { margin: 10px 0 8px; color: #69716b; font-family: var(--mono); font-size: 8px; text-align: center; }
-.campus-controls { display: grid; grid-template-columns: repeat(4, 42px) 1fr; justify-content: center; gap: 6px; }
-.campus-controls button { min-height: 42px; border: 1px solid #dfe1d7; border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; font-family: var(--mono); font-weight: 700; }
-.campus-controls button:hover { border-color: var(--green); background: #e7f1c7; }
-.campus-controls .campus-interact { justify-self: end; min-width: 130px; }
-.campus-interact span { display: inline-grid; width: 20px; height: 20px; place-items: center; margin-left: 7px; border-radius: 50%; background: var(--ink); color: var(--lime); font-size: 8px; }
-.campus-achievements { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brick-layout { display: grid; grid-template-columns: minmax(420px, 1.55fr) minmax(260px, .45fr); align-items: start; gap: 18px; }
+.brick-game { min-width: 0; padding: 12px; border: 1px solid #294536; background: #0b110e; box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+.brick-hud { min-height: 48px; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px; padding: 4px 6px 10px; }
+.brick-hud div { display: grid; gap: 2px; }
+.brick-hud span { color: #84a295; font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
+.brick-hud strong { color: #63ffb1; font-family: var(--mono); font-size: 16px; letter-spacing: .08em; }
+.brick-hud button { min-height: 38px; padding: 0 14px; border: 1px solid #47d98d; border-radius: 999px; background: transparent; color: #63ffb1; cursor: pointer; font-size: 10px; font-weight: 700; }
+.brick-hud button:hover { background: #63ffb1; color: #0b110e; box-shadow: 0 0 18px rgba(99,255,177,.35); }
+.brick-canvas { width: 100%; height: auto; display: block; border: 1px solid #1d3a2c; background: #080c0a; cursor: none; }
+.brick-hint { margin: 8px 0 0; color: #71877d; font-family: var(--mono); font-size: 8px; text-align: center; }
+.brick-achievements { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .achievement-badge { min-height: 104px; display: flex; align-items: flex-start; gap: 9px; padding: 12px; border: 1px solid #dfe1d7; background: rgba(247,247,242,.55); opacity: .38; filter: grayscale(1); transition: opacity .35s ease, filter .35s ease, transform .35s ease; }
 .achievement-badge.is-unlocked { border-color: #adc66f; background: #eaf2cf; opacity: 1; filter: none; transform: translateY(-3px); }
 .achievement-badge > span { min-width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--lime); font-family: var(--mono); font-size: 8px; }
 .achievement-badge strong { display: block; margin-bottom: 5px; font-family: var(--display); font-size: 10px; line-height: 1.25; }
 .achievement-badge p { margin: 0; color: var(--muted); font-size: 8px; line-height: 1.4; }
 .master-badge.is-unlocked { border-color: #d18d6a; background: #f7dfd4; }
-.zone-card { position: fixed; z-index: 25; top: 50%; left: 50%; width: min(410px, calc(100% - 40px)); padding: 26px; border: 1px solid #adc66f; background: var(--paper); box-shadow: 0 24px 70px rgba(29,39,34,.24); transform: translate(-50%, -50%); animation: zoneIn .28s ease; }
-.zone-card[hidden] { display: none; }
-.zone-card-close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 20px; }
-.zone-card h3 { margin: 10px 0 8px; font-family: var(--display); font-size: 26px; letter-spacing: -.05em; }
-.zone-card > p:not(.eyebrow) { color: #69716b; font-size: 13px; line-height: 1.75; }
-.zone-card-badge { display: inline-block; padding: 7px 10px; border-radius: 999px; background: #e7f1c7; color: var(--green); font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
-.campus-toast { position: fixed; z-index: 30; right: 20px; bottom: 20px; min-width: 260px; display: flex; align-items: center; gap: 11px; padding: 13px 15px; border: 1px solid #adc66f; background: var(--paper); box-shadow: 0 16px 42px rgba(29,39,34,.18); animation: toastIn .28s ease; }
-.campus-toast[hidden] { display: none; }
-.campus-toast > span { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--ink); color: var(--lime); }
-.campus-toast div { display: grid; gap: 3px; }
-.campus-toast small { color: var(--muted); font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
-.campus-toast strong { font-family: var(--display); font-size: 12px; }
+.brick-achievements .achievement-badge { border-color: #294536; background: #111a15; color: #edf9ed; opacity: .42; }
+.brick-achievements .achievement-badge.is-unlocked { border-color: #63ffb1; background: #173325; box-shadow: 0 0 24px rgba(99,255,177,.12); }
+.brick-achievements .achievement-badge > span { background: #63ffb1; color: #08110d; }
+.brick-achievements .achievement-badge p { color: #91a69b; }
+.brick-achievements .master-badge.is-unlocked { border-color: #e3ff77; background: #26351b; }
+.brick-toast { position: fixed; z-index: 30; right: 20px; bottom: 20px; min-width: 260px; display: flex; align-items: center; gap: 11px; padding: 13px 15px; border: 1px solid #63ffb1; background: #101713; color: #edf9ed; box-shadow: 0 16px 42px rgba(0,0,0,.38), 0 0 18px rgba(99,255,177,.12); animation: toastIn .28s ease; }
+.brick-toast[hidden] { display: none; }
+.brick-toast > span { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #63ffb1; color: #08110d; }
+.brick-toast div { display: grid; gap: 3px; }
+.brick-toast small { color: #91a69b; font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
+.brick-toast strong { font-family: var(--display); font-size: 12px; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes zoneIn { from { opacity: 0; transform: translate(-50%, -47%) scale(.96); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 
 a:focus-visible, button:focus-visible { outline: 3px solid #d18d6a; outline-offset: 4px; }
 
@@ -372,14 +379,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d18d6a; outline-offs
   .project-gallery { grid-template-columns: 1fr 1fr; min-height: 250px; }
   .project-gallery-main { grid-row: auto; }
   .project-entry-reverse .project-gallery { order: 0; }
-  .campus-section { padding-block: 70px 75px; }
+  .brick-section { padding-block: 70px 75px; }
   .gamified-heading { align-items: flex-start; flex-direction: column; }
   .gamified-level { min-width: 170px; }
-  .campus-layout { grid-template-columns: 1fr; }
-  .campus-achievements { grid-template-columns: repeat(2, 1fr); }
-  .campus-controls { grid-template-columns: repeat(4, 44px) 1fr; }
-  .campus-controls .campus-interact { min-width: 112px; }
-  .campus-toast { right: 12px; bottom: 12px; left: 12px; min-width: 0; }
+  .brick-layout { grid-template-columns: 1fr; }
+  .brick-achievements { grid-template-columns: repeat(2, 1fr); }
+  .brick-hud { grid-template-columns: 1fr 1fr auto; }
+  .brick-toast { right: 12px; bottom: 12px; left: 12px; min-width: 0; }
   .projects-note-inner { min-height: 82px; gap: 10px; }
   .projects-note-inner p { max-width: 220px; font-size: 11px; line-height: 1.6; }
   .note-index { font-size: 7px; }

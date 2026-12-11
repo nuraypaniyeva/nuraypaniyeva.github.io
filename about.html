@@ -74,73 +74,63 @@
       </div>
     </section>
 
-    <section class="campus-section" data-campus-explorer>
+    <section class="brick-section" data-brick-breaker>
       <div class="container">
         <div class="gamified-heading">
           <div>
-            <p class="eyebrow">Interactive resume · Mini-Campus RPG</p>
-            <h2>Explore the campus.<br><span>Unlock my story.</span></h2>
+            <p class="eyebrow">Arcade resume · Neon sector</p>
+            <h2>Neon Brick<br><span>Breaker.</span></h2>
           </div>
           <div class="gamified-level" aria-live="polite">
             <span>Achievements</span>
-            <strong data-campus-count>0 / 4</strong>
-            <em data-campus-status>Find a glowing zone</em>
+            <strong data-brick-count>0 / 4</strong>
+            <em data-brick-status>Ready to play</em>
           </div>
         </div>
         <div class="xp-progress-wrap">
-          <div class="xp-progress-label"><span>Achievement progress</span><strong data-campus-progress-count>0 / 4 unlocked</strong></div>
-          <div class="xp-progress" role="progressbar" aria-label="Campus achievement progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-campus-progress>
-            <span data-campus-progress-bar></span>
+          <div class="xp-progress-label"><span>Gamified progress</span><strong data-brick-progress-count>0 / 500 XP</strong></div>
+          <div class="xp-progress" role="progressbar" aria-label="Brick Breaker achievement progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" data-brick-progress>
+            <span data-brick-progress-bar></span>
           </div>
         </div>
 
-        <div class="campus-layout">
-          <div class="campus-game">
-            <canvas class="campus-canvas" data-campus-canvas width="720" height="430" aria-label="Top-down Mini-Campus map"></canvas>
-            <p class="campus-hint" data-campus-hint>Move with WASD or arrow keys · Press E near a glowing zone</p>
-            <div class="campus-controls" aria-label="On-screen movement controls">
-              <button type="button" data-direction="up" aria-label="Move up">↑</button>
-              <button type="button" data-direction="left" aria-label="Move left">←</button>
-              <button type="button" data-direction="down" aria-label="Move down">↓</button>
-              <button type="button" data-direction="right" aria-label="Move right">→</button>
-              <button type="button" class="campus-interact" data-campus-interact>Interact <span>E</span></button>
+        <div class="brick-layout">
+          <div class="brick-game">
+            <div class="brick-hud">
+              <div><span>Score</span><strong data-brick-score>0000</strong></div>
+              <div><span>Lives</span><strong data-brick-lives>♥ ♥ ♥</strong></div>
+              <button type="button" data-brick-start>Start game</button>
             </div>
+            <canvas class="brick-canvas" data-brick-canvas width="760" height="470" aria-label="Neon Brick Breaker arcade game"></canvas>
+            <p class="brick-hint">Move with the mouse or ← / → arrow keys</p>
           </div>
 
-          <div class="campus-achievements" aria-label="Campus achievements">
-            <article class="achievement-badge" data-campus-achievement="0">
+          <div class="brick-achievements" aria-label="Resume achievements">
+            <article class="achievement-badge" data-brick-achievement="0">
               <span aria-hidden="true">CS</span>
-              <div><strong>ADA University CS Student</strong><p>Computer Science at ADA University</p></div>
+              <div><strong>ADA University CS Student</strong><p>50 points · Computer Science at ADA University</p></div>
             </article>
-            <article class="achievement-badge" data-campus-achievement="1">
+            <article class="achievement-badge" data-brick-achievement="1">
               <span aria-hidden="true">⚙</span>
-              <div><strong>Hardware &amp; Logic Gates Builder</strong><p>HTML, CSS, JS, Logic Gates &amp; MakeCode</p></div>
+              <div><strong>Logic Gates &amp; Hardware Builder</strong><p>150 points · Hardware, logic gates &amp; MakeCode</p></div>
             </article>
-            <article class="achievement-badge" data-campus-achievement="2">
+            <article class="achievement-badge" data-brick-achievement="2">
+              <span aria-hidden="true">♫</span>
+              <div><strong>Hour of Code Mentor</strong><p>300 points · MakeCode education event</p></div>
+            </article>
+            <article class="achievement-badge" data-brick-achievement="3">
               <span aria-hidden="true">EV3</span>
-              <div><strong>Team 17 Explorer</strong><p>Hour of Code mentor &amp; LEGO Robotics teamwork</p></div>
+              <div><strong>Robotics &amp; Creative Soul</strong><p>500 points · EV3, music &amp; drawing</p></div>
             </article>
-            <article class="achievement-badge" data-campus-achievement="3">
-              <span aria-hidden="true">♪✦</span>
-              <div><strong>Creative Soul</strong><p>Music &amp; Drawing</p></div>
-            </article>
-            <article class="achievement-badge master-badge" data-campus-achievement="master">
+            <article class="achievement-badge master-badge" data-brick-achievement="master">
               <span aria-hidden="true">+10</span>
-              <div><strong>+10 Gamified Resume Master</strong><p>Explore all four campus zones</p></div>
+              <div><strong>+10 Gamified Bonus</strong><p>Complete all four milestones</p></div>
             </article>
           </div>
         </div>
-
-        <div class="zone-card" role="dialog" aria-modal="true" aria-labelledby="zone-card-title" data-zone-card hidden>
-          <button type="button" class="zone-card-close" data-zone-close aria-label="Close zone details">×</button>
-          <p class="eyebrow" data-zone-kicker>Zone discovered</p>
-          <h3 id="zone-card-title" data-zone-title>ADA University Hub</h3>
-          <p data-zone-detail></p>
-          <span class="zone-card-badge" data-zone-badge>Achievement unlocked</span>
-        </div>
-        <div class="campus-toast" role="status" aria-live="polite" data-campus-toast hidden>
-          <span data-campus-toast-icon>✦</span>
-          <div><small>Achievement unlocked</small><strong data-campus-toast-title>Zone explored</strong></div>
+        <div class="brick-toast" role="status" aria-live="polite" data-brick-toast hidden>
+          <span data-brick-toast-icon>✦</span>
+          <div><small>Achievement unlocked</small><strong data-brick-toast-title>Milestone reached</strong></div>
         </div>
       </div>
     </section>
