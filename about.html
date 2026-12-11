@@ -74,73 +74,73 @@
       </div>
     </section>
 
-    <section class="gamified-section" data-tic-tac-toe>
+    <section class="campus-section" data-campus-explorer>
       <div class="container">
         <div class="gamified-heading">
           <div>
-            <p class="eyebrow">Interactive resume · Tic-Tac-Toe</p>
-            <h2>Play me.<br><span>Unlock my story.</span></h2>
+            <p class="eyebrow">Interactive resume · Mini-Campus RPG</p>
+            <h2>Explore the campus.<br><span>Unlock my story.</span></h2>
           </div>
           <div class="gamified-level" aria-live="polite">
             <span>Achievements</span>
-            <strong data-ttt-count>0 / 4</strong>
-            <em data-ttt-status>Your turn · X</em>
+            <strong data-campus-count>0 / 4</strong>
+            <em data-campus-status>Find a glowing zone</em>
           </div>
         </div>
         <div class="xp-progress-wrap">
-          <div class="xp-progress-label"><span>Achievement progress</span><strong data-ttt-progress-count>0 / 4 unlocked</strong></div>
-          <div class="xp-progress" role="progressbar" aria-label="Tic-Tac-Toe achievement progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-ttt-progress>
-            <span data-ttt-progress-bar></span>
+          <div class="xp-progress-label"><span>Achievement progress</span><strong data-campus-progress-count>0 / 4 unlocked</strong></div>
+          <div class="xp-progress" role="progressbar" aria-label="Campus achievement progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-campus-progress>
+            <span data-campus-progress-bar></span>
           </div>
         </div>
 
-        <div class="ttt-layout">
-          <div class="ttt-game">
-            <div class="ttt-score" aria-live="polite">
-              <span>You</span><strong>X</strong><i>VS</i><strong>O</strong><span>AI</span>
+        <div class="campus-layout">
+          <div class="campus-game">
+            <canvas class="campus-canvas" data-campus-canvas width="720" height="430" aria-label="Top-down Mini-Campus map"></canvas>
+            <p class="campus-hint" data-campus-hint>Move with WASD or arrow keys · Press E near a glowing zone</p>
+            <div class="campus-controls" aria-label="On-screen movement controls">
+              <button type="button" data-direction="up" aria-label="Move up">↑</button>
+              <button type="button" data-direction="left" aria-label="Move left">←</button>
+              <button type="button" data-direction="down" aria-label="Move down">↓</button>
+              <button type="button" data-direction="right" aria-label="Move right">→</button>
+              <button type="button" class="campus-interact" data-campus-interact>Interact <span>E</span></button>
             </div>
-            <div class="ttt-board" role="grid" aria-label="Tic-Tac-Toe board" data-ttt-board>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="0" aria-label="Top left"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="1" aria-label="Top center"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="2" aria-label="Top right"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="3" aria-label="Middle left"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="4" aria-label="Middle center"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="5" aria-label="Middle right"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="6" aria-label="Bottom left"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="7" aria-label="Bottom center"></button>
-              <button type="button" role="gridcell" class="ttt-cell" data-cell="8" aria-label="Bottom right"></button>
-            </div>
-            <p class="ttt-message" data-ttt-message aria-live="polite">You are X. Make your move.</p>
-            <button class="button button-dark ttt-reset" type="button" data-ttt-reset>New round <span aria-hidden="true">↻</span></button>
           </div>
 
-          <div class="ttt-achievements" aria-label="Tic-Tac-Toe achievements">
-            <article class="achievement-badge" data-achievement="0">
+          <div class="campus-achievements" aria-label="Campus achievements">
+            <article class="achievement-badge" data-campus-achievement="0">
               <span aria-hidden="true">CS</span>
-              <div><strong>ADA University CS Student</strong><p>Computer Science student at ADA University</p></div>
+              <div><strong>ADA University CS Student</strong><p>Computer Science at ADA University</p></div>
             </article>
-            <article class="achievement-badge" data-achievement="1">
+            <article class="achievement-badge" data-campus-achievement="1">
               <span aria-hidden="true">⚙</span>
-              <div><strong>Hardware &amp; Logic Gates Builder</strong><p>AND-gate circuits, transistors &amp; breadboards</p></div>
+              <div><strong>Hardware &amp; Logic Gates Builder</strong><p>HTML, CSS, JS, Logic Gates &amp; MakeCode</p></div>
             </article>
-            <article class="achievement-badge" data-achievement="2">
-              <span aria-hidden="true">♫</span>
-              <div><strong>Hour of Code Mentor</strong><p>Microsoft MakeCode session at School No. 157</p></div>
-            </article>
-            <article class="achievement-badge" data-achievement="3">
+            <article class="achievement-badge" data-campus-achievement="2">
               <span aria-hidden="true">EV3</span>
-              <div><strong>Robotics &amp; Creative Soul</strong><p>EV3 teamwork, music &amp; drawing</p></div>
+              <div><strong>Team 17 Explorer</strong><p>Hour of Code mentor &amp; LEGO Robotics teamwork</p></div>
             </article>
-            <article class="achievement-badge master-badge" data-achievement="master">
+            <article class="achievement-badge" data-campus-achievement="3">
+              <span aria-hidden="true">♪✦</span>
+              <div><strong>Creative Soul</strong><p>Music &amp; Drawing</p></div>
+            </article>
+            <article class="achievement-badge master-badge" data-campus-achievement="master">
               <span aria-hidden="true">+10</span>
-              <div><strong>+10 Gamified Bonus</strong><p>Unlock all four achievements</p></div>
+              <div><strong>+10 Gamified Resume Master</strong><p>Explore all four campus zones</p></div>
             </article>
           </div>
         </div>
 
-        <div class="achievement-toast" role="status" aria-live="polite" data-achievement-toast hidden>
-          <span data-toast-icon>✦</span>
-          <div><small>Achievement unlocked</small><strong data-toast-title>Quest complete</strong></div>
+        <div class="zone-card" role="dialog" aria-modal="true" aria-labelledby="zone-card-title" data-zone-card hidden>
+          <button type="button" class="zone-card-close" data-zone-close aria-label="Close zone details">×</button>
+          <p class="eyebrow" data-zone-kicker>Zone discovered</p>
+          <h3 id="zone-card-title" data-zone-title>ADA University Hub</h3>
+          <p data-zone-detail></p>
+          <span class="zone-card-badge" data-zone-badge>Achievement unlocked</span>
+        </div>
+        <div class="campus-toast" role="status" aria-live="polite" data-campus-toast hidden>
+          <span data-campus-toast-icon>✦</span>
+          <div><small>Achievement unlocked</small><strong data-campus-toast-title>Zone explored</strong></div>
         </div>
       </div>
     </section>
