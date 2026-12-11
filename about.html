@@ -87,11 +87,40 @@
           </div>
         </div>
         <div class="memory-game" data-memory-game>
+          <div class="memory-progress-wrap">
+            <div class="memory-progress-label"><span>Resume achievements</span><strong data-memory-achievement-count>0 / 5</strong></div>
+            <div class="memory-progress" role="progressbar" aria-label="Resume achievements unlocked" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" data-memory-progress>
+              <span data-memory-progress-bar></span>
+            </div>
+          </div>
           <div class="memory-grid" data-memory-grid aria-label="Memory card game"></div>
+          <div class="memory-achievements" data-memory-achievements aria-live="polite">
+            <article class="achievement-card" data-achievement="education">
+              <span class="achievement-icon" aria-hidden="true">01</span>
+              <div><h3>ADA University CS Student</h3><p>Computer Science student at ADA University</p></div>
+            </article>
+            <article class="achievement-card" data-achievement="skills">
+              <span class="achievement-icon" aria-hidden="true">02</span>
+              <div><h3>Technical Skills</h3><p>HTML, CSS, JavaScript &amp; Logic Gates</p></div>
+            </article>
+            <article class="achievement-card" data-achievement="mentor">
+              <span class="achievement-icon" aria-hidden="true">03</span>
+              <div><h3>Hour of Code Mentor</h3><p>Supported coding learning at School No. 157</p></div>
+            </article>
+            <article class="achievement-card" data-achievement="robotics">
+              <span class="achievement-icon" aria-hidden="true">04</span>
+              <div><h3>Robotics Teamwork</h3><p>Built and tested an EV3 line-follower project</p></div>
+            </article>
+            <article class="achievement-card" data-achievement="hobbies">
+              <span class="achievement-icon" aria-hidden="true">05</span>
+              <div><h3>Creative Hobbies</h3><p>Music &amp; Drawing</p></div>
+            </article>
+          </div>
           <div class="memory-win" data-memory-win hidden>
             <p class="eyebrow">All pairs found</p>
             <h3>You matched them all!</h3>
-            <p><strong>+10 bonus</strong> · Complete in <span data-memory-final-moves>0</span> moves.</p>
+            <p class="bonus-badge"><strong>+10 Bonus Unlocked</strong></p>
+            <p>Complete in <span data-memory-final-moves>0</span> moves.</p>
             <button class="button button-dark" type="button" data-memory-reset>Play again <span aria-hidden="true">↻</span></button>
           </div>
         </div>

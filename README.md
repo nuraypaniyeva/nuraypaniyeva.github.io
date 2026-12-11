@@ -22,7 +22,6 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 │   ├── hourofcode2.jpeg
 │   ├── mark.svg
 │   ├── profile.jpg
-│   ├── project1.jpg
 │   ├── project2.jpeg
 │   ├── robotics.jpg
 │   └── robotics2.jpeg
@@ -34,7 +33,7 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 
 No build tools or dependencies are required. Open `index.html` in a browser, or serve the project directory with any static file server.
 
-The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, personal tabs, and an accessible Memory Card Match game with a +10 bonus celebration. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
+The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, personal tabs, and an accessible Memory Card Match game that unlocks five resume achievements before celebrating the +10 bonus. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
 
 ## Customize
 

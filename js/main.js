@@ -72,7 +72,17 @@ if (memoryGame) {
   const winPanel = memoryGame.querySelector("[data-memory-win]");
   const finalMoves = memoryGame.querySelector("[data-memory-final-moves]");
   const resetButton = memoryGame.querySelector("[data-memory-reset]");
-  const symbols = ["✦", "♫", "☀", "⌘", "◆", "✿", "▲", "●"];
+  const achievements = [
+    { key: "education", symbol: "✦" },
+    { key: "skills", symbol: "⌘" },
+    { key: "mentor", symbol: "♫" },
+    { key: "robotics", symbol: "◆" },
+    { key: "hobbies", symbol: "✿" }
+  ];
+  const achievementCount = memoryGame.querySelector("[data-memory-achievement-count]");
+  const achievementProgress = memoryGame.querySelector("[data-memory-progress]");
+  const achievementProgressBar = memoryGame.querySelector("[data-memory-progress-bar]");
+  const achievementCards = Array.from(memoryGame.querySelectorAll("[data-achievement]"));
   let flippedCards = [];
   let moves = 0;
   let matchedPairs = 0;
@@ -93,19 +103,42 @@ if (memoryGame) {
     matchedPairs = 0;
     locked = false;
     movesLabel.textContent = "0";
+    achievementCount.textContent = "0 / 5";
+    achievementProgress.setAttribute("aria-valuenow", "0");
+    achievementProgressBar.style.width = "0";
+    achievementCards.forEach((card) => card.classList.remove("is-unlocked"));
     winPanel.hidden = true;
     grid.innerHTML = "";
 
-    shuffle([...symbols, ...symbols]).forEach((symbol, index) => {
+    const cards = achievements.flatMap((achievement) => [
+      { symbol: achievement.symbol, achievement: achievement.key },
+      { symbol: achievement.symbol, achievement: achievement.key }
+    ]);
+
+    shuffle(cards).forEach((cardData, index) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "memory-card";
-      card.dataset.symbol = symbol;
+      card.dataset.symbol = cardData.symbol;
+      card.dataset.achievement = cardData.achievement;
       card.setAttribute("aria-label", `Hidden memory card ${index + 1}`);
       card.innerHTML = '<span class="memory-card-inner"><span class="memory-card-face memory-card-back"></span><span class="memory-card-face memory-card-front" aria-hidden="true"></span></span>';
-      card.querySelector(".memory-card-front").textContent = symbol;
+      card.querySelector(".memory-card-front").textContent = cardData.symbol;
       grid.appendChild(card);
     });
+  };
+
+  const unlockAchievement = (achievementKey) => {
+    const achievementCard = achievementCards.find((card) => card.dataset.achievement === achievementKey);
+    if (!achievementCard || achievementCard.classList.contains("is-unlocked")) return;
+
+    achievementCard.classList.add("is-unlocked");
+    matchedPairs += 1;
+    achievementCount.textContent = `${matchedPairs} / ${achievements.length}`;
+    achievementProgress.setAttribute("aria-valuenow", String(matchedPairs));
+    achievementProgressBar.style.width = `${(matchedPairs / achievements.length) * 100}%`;
+
+    if (matchedPairs === achievements.length) finishGame();
   };
 
   const finishGame = () => {
@@ -133,8 +166,7 @@ if (memoryGame) {
       first.disabled = true;
       second.disabled = true;
       flippedCards = [];
-      matchedPairs += 1;
-      if (matchedPairs === symbols.length) finishGame();
+      unlockAchievement(first.dataset.achievement);
       return;
     }
 

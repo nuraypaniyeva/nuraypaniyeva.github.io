@@ -239,7 +239,18 @@ h1, h2, h3, p { margin-top: 0; }
 .memory-status span { color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
 .memory-status strong { color: var(--ink); font-family: var(--mono); font-size: 16px; }
 .memory-game { position: relative; min-height: 420px; padding: 24px; border: 1px solid #dfe1d7; background: #eeefe8; }
-.memory-grid { max-width: 760px; margin-inline: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.memory-grid { max-width: 760px; margin-inline: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.memory-progress-wrap { max-width: 760px; margin: 0 auto 18px; }
+.memory-progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+.memory-progress-label strong { color: var(--ink); }
+.memory-progress { height: 7px; overflow: hidden; border-radius: 99px; background: #dfe2d7; }
+.memory-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .35s ease; }
+.memory-achievements { max-width: 760px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 18px auto 0; }
+.achievement-card { min-height: 128px; padding: 12px; border: 1px solid #dfe1d7; background: rgba(247,247,242,.55); opacity: .38; filter: grayscale(1); transition: opacity .35s ease, filter .35s ease, transform .35s ease; }
+.achievement-card.is-unlocked { border-color: #adc66f; background: #eaf2cf; opacity: 1; filter: none; transform: translateY(-3px); }
+.achievement-icon { display: grid; width: 28px; height: 28px; place-items: center; margin-bottom: 10px; border-radius: 50%; background: var(--ink); color: var(--lime); font-family: var(--mono); font-size: 8px; }
+.achievement-card h3 { margin: 0 0 5px; font-family: var(--display); font-size: 11px; letter-spacing: -.02em; }
+.achievement-card p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .memory-card { position: relative; aspect-ratio: 1; border: 0; border-radius: 6px; background: transparent; cursor: pointer; perspective: 800px; }
 .memory-card-inner { position: absolute; inset: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
 .memory-card.is-flipped .memory-card-inner, .memory-card.is-matched .memory-card-inner { transform: rotateY(180deg); }
@@ -358,6 +369,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d18d6a; outline-offs
   .memory-heading { align-items: flex-start; flex-direction: column; }
   .memory-game { min-height: 340px; padding: 14px; }
   .memory-grid { gap: 7px; }
+  .memory-grid { grid-template-columns: repeat(4, 1fr); }
+  .memory-achievements { grid-template-columns: repeat(2, 1fr); }
   .projects-note-inner { min-height: 82px; gap: 10px; }
   .projects-note-inner p { max-width: 220px; font-size: 11px; line-height: 1.6; }
   .note-index { font-size: 7px; }
