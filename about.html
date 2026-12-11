@@ -22,7 +22,7 @@
         <span class="sr-only">Toggle navigation</span><span class="menu-toggle-line"></span><span class="menu-toggle-line"></span>
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-        <a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a>
+        <a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a>
         <a class="nav-contact" href="https://github.com/nuraypaniyeva" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -30,108 +30,24 @@
 
   <main id="main">
     <section class="page-hero container">
-      <p class="eyebrow"><span class="status-dot"></span> A resume, with a little side quest</p>
-      <h1>Learning, making,<br><span class="text-accent">and finding my way.</span></h1>
-      <p class="page-hero-description">I’m a Computer Science student at ADA University. This is the short version of what I’m learning, what I enjoy, and how I show up on a team.</p>
+      <p class="eyebrow"><span class="status-dot"></span> A little about me</p>
+      <h1>Curious mind.<br><span class="text-accent">Creative spirit.</span></h1>
+      <p class="page-hero-description">I’m Nuray Paniyeva, a Computer Science student at ADA University with a love for thoughtful ideas, music, and drawing.</p>
     </section>
 
     <section class="resume-section">
       <div class="container">
         <div class="resume-heading">
           <div>
-            <p class="eyebrow">A few things about me</p>
-            <h2>Curious, creative,<br><span class="text-accent">always learning.</span></h2>
+            <p class="eyebrow">Nuray Paniyeva</p>
+            <h2>Learning, creating,<br><span class="text-accent">and growing.</span></h2>
           </div>
         </div>
-
-        <div class="resume-card" data-resume-tabs>
-          <div class="resume-tabs" role="tablist" aria-label="Personal information">
-            <button class="resume-tab" id="tab-education" type="button" role="tab" aria-selected="true" aria-controls="panel-education" tabindex="0" data-tab="education"><span>01</span> Education</button>
-            <button class="resume-tab" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1" data-tab="skills"><span>02</span> Skills</button>
-            <button class="resume-tab" id="tab-hobbies" type="button" role="tab" aria-selected="false" aria-controls="panel-hobbies" tabindex="-1" data-tab="hobbies"><span>03</span> Hobbies</button>
-          </div>
-          <div class="resume-panel-wrap">
-            <section class="resume-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0" data-panel="education">
-              <div class="resume-panel-heading"><p class="eyebrow">01 / Education</p><span class="resume-badge">ADA UNIVERSITY</span></div>
-              <h3>Computer Science<br><span>Bachelor's student</span></h3>
-              <p>I am Nuray Paniyeva, a Computer Science student at ADA University. I am building a strong foundation in programming, logic, hardware, and problem-solving.</p>
-              <p class="resume-detail">A curious mind, a growing toolkit, and plenty still to learn.</p>
-            </section>
-            <section class="resume-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" data-panel="skills" hidden>
-              <div class="resume-panel-heading"><p class="eyebrow">02 / Skills</p><span class="resume-badge">TOOLS IN MY KIT</span></div>
-              <h3>Learning by<br><span>trying things out.</span></h3>
-              <ul class="skill-list" aria-label="Skills"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MakeCode</li><li>Logic Gates</li></ul>
-              <p class="resume-detail">I enjoy turning ideas into clear, useful experiences.</p>
-            </section>
-            <section class="resume-panel" id="panel-hobbies" role="tabpanel" aria-labelledby="tab-hobbies" tabindex="0" data-panel="hobbies" hidden>
-              <div class="resume-panel-heading"><p class="eyebrow">03 / Hobbies</p><span class="resume-badge">CREATIVE RESET</span></div>
-              <h3>Draw a little.<br><span>Play it loud.</span></h3>
-              <p>Drawing and listening to music are two of my favorite ways to recharge and find fresh inspiration.</p>
-              <ul class="interest-list"><li><span aria-hidden="true">✳</span> Drawing</li><li><span aria-hidden="true">♫</span> Music</li></ul>
-            </section>
-          </div>
+        <div class="about-bio">
+          <p>I’m currently studying <strong>Computer Science at ADA University</strong>, where I’m developing a strong interest in how ideas become working technology.</p>
+          <p>Outside the classroom, I recharge through <strong>music</strong> and <strong>drawing</strong>. I enjoy the balance between logical problem-solving and creative expression.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="brick-section" data-brick-breaker>
-      <div class="container">
-        <div class="gamified-heading">
-          <div>
-            <p class="eyebrow">Arcade resume · Neon sector</p>
-            <h2>Neon Brick<br><span>Breaker.</span></h2>
-          </div>
-          <div class="gamified-level" aria-live="polite">
-            <span>Achievements</span>
-            <strong data-brick-count>0 / 4</strong>
-            <em data-brick-status>Ready to play</em>
-          </div>
-        </div>
-        <div class="xp-progress-wrap">
-          <div class="xp-progress-label"><span>Gamified progress</span><strong data-brick-progress-count>0 / 500 XP</strong></div>
-          <div class="xp-progress" role="progressbar" aria-label="Brick Breaker achievement progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" data-brick-progress>
-            <span data-brick-progress-bar></span>
-          </div>
-        </div>
-
-        <div class="brick-layout">
-          <div class="brick-game">
-            <div class="brick-hud">
-              <div><span>Score</span><strong data-brick-score>0000</strong></div>
-              <div><span>Lives</span><strong data-brick-lives>♥ ♥ ♥</strong></div>
-              <button type="button" data-brick-start>Start game</button>
-            </div>
-            <canvas class="brick-canvas" data-brick-canvas width="760" height="470" aria-label="Neon Brick Breaker arcade game"></canvas>
-            <p class="brick-hint">Move with the mouse or ← / → arrow keys</p>
-          </div>
-
-          <div class="brick-achievements" aria-label="Resume achievements">
-            <article class="achievement-badge" data-brick-achievement="0">
-              <span aria-hidden="true">CS</span>
-              <div><strong>ADA University CS Student</strong><p>50 points · Computer Science at ADA University</p></div>
-            </article>
-            <article class="achievement-badge" data-brick-achievement="1">
-              <span aria-hidden="true">⚙</span>
-              <div><strong>Logic Gates &amp; Hardware Builder</strong><p>150 points · Hardware, logic gates &amp; MakeCode</p></div>
-            </article>
-            <article class="achievement-badge" data-brick-achievement="2">
-              <span aria-hidden="true">♫</span>
-              <div><strong>Hour of Code Mentor</strong><p>300 points · MakeCode education event</p></div>
-            </article>
-            <article class="achievement-badge" data-brick-achievement="3">
-              <span aria-hidden="true">EV3</span>
-              <div><strong>Robotics &amp; Creative Soul</strong><p>500 points · EV3, music &amp; drawing</p></div>
-            </article>
-            <article class="achievement-badge master-badge" data-brick-achievement="master">
-              <span aria-hidden="true">+10</span>
-              <div><strong>+10 Gamified Bonus</strong><p>Complete all four milestones</p></div>
-            </article>
-          </div>
-        </div>
-        <div class="brick-toast" role="status" aria-live="polite" data-brick-toast hidden>
-          <span data-brick-toast-icon>✦</span>
-          <div><small>Achievement unlocked</small><strong data-brick-toast-title>Milestone reached</strong></div>
-        </div>
+        <ul class="interest-list" aria-label="My hobbies"><li><span aria-hidden="true">♫</span> Music</li><li><span aria-hidden="true">✳</span> Drawing</li></ul>
       </div>
     </section>
 

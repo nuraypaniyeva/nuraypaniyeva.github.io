@@ -26,323 +26,250 @@ if (resumeTabs) {
   const tabs = Array.from(resumeTabs.querySelectorAll('[role="tab"]'));
   const panels = Array.from(resumeTabs.querySelectorAll('[role="tabpanel"]'));
 
-  const activateTab = (tab) => {
-    const selectedTab = tab.dataset.tab;
-
-    tabs.forEach((item) => {
-      const isSelected = item === tab;
-      item.setAttribute("aria-selected", String(isSelected));
-      item.tabIndex = isSelected ? 0 : -1;
-    });
-
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.panel !== selectedTab;
-    });
-  };
-
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => activateTab(tab));
     tab.addEventListener("keydown", (event) => {
       let nextIndex;
-
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-        nextIndex = (index + 1) % tabs.length;
-      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-        nextIndex = (index - 1 + tabs.length) % tabs.length;
-      } else if (event.key === "Home") {
-        nextIndex = 0;
-      } else if (event.key === "End") {
-        nextIndex = tabs.length - 1;
-      } else {
-        return;
-      }
-
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      else return;
       event.preventDefault();
       tabs[nextIndex].focus();
       tabs[nextIndex].click();
     });
   });
+
+  const activateTab = (tab) => {
+    const selectedTab = tab.dataset.tab;
+    tabs.forEach((item) => {
+      const isSelected = item === tab;
+      item.setAttribute("aria-selected", String(isSelected));
+      item.tabIndex = isSelected ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== selectedTab;
+    });
+  };
 }
 
-const brickBreaker = document.querySelector("[data-brick-breaker]");
+const campusExplorer = document.querySelector("[data-campus-explorer]");
 
-if (brickBreaker) {
-  const canvas = brickBreaker.querySelector("[data-brick-canvas]");
+if (campusExplorer) {
+  const canvas = campusExplorer.querySelector("[data-campus-canvas]");
   const ctx = canvas.getContext("2d");
-  const scoreLabel = brickBreaker.querySelector("[data-brick-score]");
-  const livesLabel = brickBreaker.querySelector("[data-brick-lives]");
-  const startButton = brickBreaker.querySelector("[data-brick-start]");
-  const statusLabel = brickBreaker.querySelector("[data-brick-status]");
-  const countLabel = brickBreaker.querySelector("[data-brick-count]");
-  const progressCount = brickBreaker.querySelector("[data-brick-progress-count]");
-  const progressBar = brickBreaker.querySelector("[data-brick-progress]");
-  const progressFill = brickBreaker.querySelector("[data-brick-progress-bar]");
-  const achievementCards = Array.from(brickBreaker.querySelectorAll("[data-brick-achievement]:not([data-brick-achievement='master'])"));
-  const masterBadge = brickBreaker.querySelector("[data-brick-achievement='master']");
-  const toast = brickBreaker.querySelector("[data-brick-toast]");
-  const toastIcon = brickBreaker.querySelector("[data-brick-toast-icon]");
-  const toastTitle = brickBreaker.querySelector("[data-brick-toast-title]");
+  const countLabel = campusExplorer.querySelector("[data-campus-count]");
+  const statusLabel = campusExplorer.querySelector("[data-campus-status]");
+  const progressCount = campusExplorer.querySelector("[data-campus-progress-count]");
+  const progressBar = campusExplorer.querySelector("[data-campus-progress]");
+  const progressFill = campusExplorer.querySelector("[data-campus-progress-bar]");
+  const hint = campusExplorer.querySelector("[data-campus-hint]");
+  const cards = Array.from(campusExplorer.querySelectorAll("[data-campus-achievement]:not([data-campus-achievement='master'])"));
+  const master = campusExplorer.querySelector("[data-campus-achievement='master']");
+  const zoneCard = campusExplorer.querySelector("[data-zone-card]");
+  const zoneTitle = campusExplorer.querySelector("[data-zone-title]");
+  const zoneDetail = campusExplorer.querySelector("[data-zone-detail]");
+  const zoneClose = campusExplorer.querySelector("[data-zone-close]");
+  const toast = campusExplorer.querySelector("[data-campus-toast]");
+  const toastTitle = campusExplorer.querySelector("[data-campus-toast-title]");
 
-  const paddle = { x: 340, y: 438, width: 112, height: 12, speed: 9 };
-  const ball = { x: 380, y: 420, radius: 7, dx: 4.2, dy: -5.2 };
-  const particles = [];
-  const keys = new Set();
-  const milestones = [50, 150, 300, 500];
-  const achievementNames = [
-    "ADA University CS Student",
-    "Logic Gates & Hardware Builder",
-    "Hour of Code Mentor",
-    "Robotics & Creative Soul"
+  const zones = [
+    { id: 0, name: "ADA University Hub", x: 76, y: 74, w: 178, h: 112, color: "#d3ef88", badge: "CS", detail: "Nuray Paniyeva is a Computer Science student at ADA University, building a foundation in programming, logic, hardware, and problem-solving." },
+    { id: 1, name: "Hardware & Code Lab", x: 466, y: 74, w: 178, h: 112, color: "#f2a58d", badge: "LAB", detail: "Technical skills: HTML, CSS, JavaScript, MakeCode, and Logic Gates, supported by hands-on circuit and hardware experience." },
+    { id: 2, name: "Team 17 Arena", x: 76, y: 284, w: 178, h: 112, color: "#86a8ca", badge: "EV3", detail: "Experience: SITE 1101 Team 17, including an Hour of Code mentorship and LEGO Mindstorms EV3 robotics teamwork." },
+    { id: 3, name: "Creative Studio", x: 466, y: 284, w: 178, h: 112, color: "#d9b4df", badge: "ART", detail: "Creative side: drawing and listening to music keep Nuray inspired and balanced." }
   ];
-  let bricks = [];
-  let score = 0;
-  let lives = 3;
-  let unlocked = 0;
-  let running = false;
-  let gameOver = false;
+
+  const avatar = { x: 360, y: 215, radius: 12, speed: 3 };
+  const keys = new Set();
+  const explored = new Set();
+  let target = null;
+  let targetZone = null;
+  let pulse = 0;
   let toastTimer;
+  let lastNearby = null;
 
-  const colors = ["#63ffb1", "#35d6a2", "#58c7ff", "#f2a58d", "#d9b4df"];
-
-  const createBricks = () => {
-    bricks = [];
-    const rows = 5;
-    const cols = 10;
-    const gap = 8;
-    const width = 66;
-    const height = 22;
-    const startX = 23;
-    const startY = 44;
-    for (let row = 0; row < rows; row += 1) {
-      for (let col = 0; col < cols; col += 1) {
-        bricks.push({ x: startX + col * (width + gap), y: startY + row * (height + gap), width, height, color: colors[row], alive: true });
-      }
-    }
-  };
-
-  const showToast = (icon, title) => {
-    toastIcon.textContent = icon;
+  const showToast = (title) => {
     toastTitle.textContent = title;
     toast.hidden = false;
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 3200);
+    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 3000);
   };
 
   const updateProgress = () => {
-    const displayScore = Math.min(score, 500);
+    const unlocked = explored.size;
     countLabel.textContent = `${unlocked} / 4`;
-    progressCount.textContent = `${displayScore} / 500 XP`;
-    progressBar.setAttribute("aria-valuenow", String(displayScore));
-    progressFill.style.width = `${(displayScore / 500) * 100}%`;
+    statusLabel.textContent = unlocked === 4 ? "+10 bonus unlocked" : "Keep exploring";
+    progressCount.textContent = `${unlocked} / 4 unlocked`;
+    progressBar.setAttribute("aria-valuenow", String(unlocked));
+    progressFill.style.width = `${unlocked * 25}%`;
   };
 
-  const unlockAchievements = () => {
-    while (unlocked < milestones.length && score >= milestones[unlocked]) {
-      achievementCards[unlocked].classList.add("is-unlocked");
-      const icons = ["CS", "⚙", "♫", "EV3"];
-      showToast(icons[unlocked], achievementNames[unlocked]);
-      unlocked += 1;
+  const openZone = (zone) => {
+    zoneTitle.textContent = zone.name;
+    zoneDetail.textContent = zone.detail;
+    zoneCard.hidden = false;
+    if (!explored.has(zone.id)) {
+      explored.add(zone.id);
+      cards[zone.id].classList.add("is-unlocked");
+      showToast(`${zone.badge} Achievement Unlocked`);
       updateProgress();
-    }
-    if (unlocked === 4) {
-      masterBadge.classList.add("is-unlocked");
-      statusLabel.textContent = "+10 bonus unlocked";
-      window.setTimeout(() => showToast("+10", "+10 Gamified Bonus"), 450);
-    }
-  };
-
-  const resetBall = () => {
-    ball.x = paddle.x + paddle.width / 2;
-    ball.y = paddle.y - ball.radius - 4;
-    ball.dx = 4.2 * (Math.random() > .5 ? 1 : -1);
-    ball.dy = -5.2;
-  };
-
-  const spawnParticles = (x, y, color) => {
-    for (let i = 0; i < 11; i += 1) {
-      particles.push({
-        x, y,
-        dx: (Math.random() - .5) * 5,
-        dy: (Math.random() - .5) * 5,
-        life: 30 + Math.random() * 18,
-        color
-      });
-    }
-  };
-
-  const startGame = () => {
-    if (gameOver) {
-      score = 0;
-      lives = 3;
-      unlocked = 0;
-      gameOver = false;
-      achievementCards.forEach((card) => card.classList.remove("is-unlocked"));
-      masterBadge.classList.remove("is-unlocked");
-      createBricks();
-      statusLabel.textContent = "Playing";
-    }
-    resetBall();
-    running = true;
-    startButton.textContent = "Restart";
-    scoreLabel.textContent = String(score).padStart(4, "0");
-    livesLabel.textContent = Array(lives).fill("♥").join(" ");
-  };
-
-  const loseLife = () => {
-    lives -= 1;
-    livesLabel.textContent = lives > 0 ? Array(lives).fill("♥").join(" ") : "—";
-    if (lives <= 0) {
-      running = false;
-      gameOver = true;
-      statusLabel.textContent = "Game over";
-      startButton.textContent = "Play again";
-    } else {
-      resetBall();
-      statusLabel.textContent = `${lives} lives remaining`;
-    }
-  };
-
-  const update = () => {
-    if (keys.has("ArrowLeft") && paddle.x > 8) paddle.x -= paddle.speed;
-    if (keys.has("ArrowRight") && paddle.x + paddle.width < canvas.width - 8) paddle.x += paddle.speed;
-
-    if (!running) return;
-
-    ball.x += ball.dx;
-    ball.y += ball.dy;
-    if (ball.x - ball.radius <= 0 || ball.x + ball.radius >= canvas.width) ball.dx *= -1;
-    if (ball.y - ball.radius <= 0) ball.dy *= -1;
-    if (ball.y - ball.radius > canvas.height) loseLife();
-
-    if (ball.dy > 0 && ball.y + ball.radius >= paddle.y &&
-        ball.x >= paddle.x && ball.x <= paddle.x + paddle.width &&
-        ball.y - ball.radius <= paddle.y + paddle.height) {
-      const hit = (ball.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
-      ball.dx = hit * 6.5;
-      ball.dy = -Math.max(5.2, Math.abs(ball.dy));
-      spawnParticles(ball.x, paddle.y, "#63ffb1");
-    }
-
-    bricks.forEach((brick) => {
-      if (!brick.alive) return;
-      if (ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width &&
-          ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
-        brick.alive = false;
-        ball.dy *= -1;
-        score += 10;
-        scoreLabel.textContent = String(score).padStart(4, "0");
-        spawnParticles(ball.x, ball.y, brick.color);
-        unlockAchievements();
+      if (explored.size === 4) {
+        master.classList.add("is-unlocked");
+        window.setTimeout(() => showToast("+10 Gamified Resume Master"), 450);
       }
-    });
-
-    if (bricks.every((brick) => !brick.alive)) {
-      createBricks();
-      resetBall();
-      paddle.width = Math.max(78, paddle.width - 4);
-      statusLabel.textContent = "New wave!";
-      score += 50;
-      scoreLabel.textContent = String(score).padStart(4, "0");
-      unlockAchievements();
     }
+  };
 
-    particles.forEach((particle) => {
-      particle.x += particle.dx;
-      particle.y += particle.dy;
-      particle.dx *= .98;
-      particle.dy *= .98;
-      particle.life -= 1;
-    });
-    for (let i = particles.length - 1; i >= 0; i -= 1) {
-      if (particles[i].life <= 0) particles.splice(i, 1);
-    }
+  const getNearZone = () => zones.find((zone) =>
+    avatar.x >= zone.x - 24 && avatar.x <= zone.x + zone.w + 24 &&
+    avatar.y >= zone.y - 24 && avatar.y <= zone.y + zone.h + 24
+  );
+
+  const drawTree = (x, y) => {
+    ctx.fillStyle = "#c4b38a";
+    ctx.fillRect(x - 3, y + 8, 6, 16);
+    ctx.fillStyle = "#819767";
+    ctx.beginPath();
+    ctx.arc(x, y, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#9aaf78";
+    ctx.beginPath();
+    ctx.arc(x - 5, y - 4, 7, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  const drawBuilding = (zone) => {
+    const unlocked = explored.has(zone.id);
+    ctx.save();
+    ctx.shadowColor = unlocked ? "#355f4b" : zone.color;
+    ctx.shadowBlur = unlocked ? 8 : 10 + Math.sin(pulse) * 4;
+    ctx.fillStyle = unlocked ? "#355f4b" : zone.color;
+    ctx.fillRect(zone.x, zone.y, zone.w, zone.h);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#f7f7f2";
+    ctx.fillRect(zone.x + 12, zone.y + 12, zone.w - 24, zone.h - 24);
+    ctx.fillStyle = unlocked ? "#355f4b" : "#7b8877";
+    ctx.fillRect(zone.x + 20, zone.y + 20, zone.w - 40, 16);
+    ctx.fillStyle = "#355f4b";
+    ctx.fillRect(zone.x + zone.w / 2 - 18, zone.y + zone.h - 38, 36, 38);
+    ctx.fillStyle = "#1d2722";
+    ctx.font = "700 11px DM Sans, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(zone.name, zone.x + zone.w / 2, zone.y + zone.h + 18);
+    ctx.restore();
   };
 
   const draw = () => {
-    ctx.fillStyle = "#080c0a";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#dfe5cf";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = "rgba(99,255,177,.055)";
-    ctx.lineWidth = 1;
-    for (let x = 0; x < canvas.width; x += 38) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+    ctx.fillStyle = "#ece7d6";
+    ctx.fillRect(340, 0, 46, canvas.height);
+    ctx.fillRect(0, 205, canvas.width, 46);
+    ctx.fillStyle = "rgba(53,95,75,.12)";
+    for (let x = 350; x < 386; x += 12) {
+      for (let y = 6; y < canvas.height; y += 24) ctx.fillRect(x, y, 3, 8);
     }
-    for (let y = 0; y < canvas.height; y += 38) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-    }
+    drawTree(36, 45); drawTree(304, 52); drawTree(410, 45); drawTree(690, 58);
+    drawTree(36, 240); drawTree(304, 390); drawTree(418, 390); drawTree(688, 232);
+    zones.forEach(drawBuilding);
 
-    bricks.forEach((brick) => {
-      if (!brick.alive) return;
-      ctx.save();
-      ctx.shadowColor = brick.color;
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = brick.color;
-      ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(255,255,255,.45)";
-      ctx.fillRect(brick.x + 4, brick.y + 3, brick.width - 8, 3);
-      ctx.restore();
-    });
-
-    ctx.save();
-    ctx.shadowColor = "#63ffb1";
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = "#63ffb1";
-    ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
-    ctx.restore();
-
-    ctx.save();
-    ctx.shadowColor = "#eaff78";
-    ctx.shadowBlur = 16;
-    ctx.fillStyle = "#eaff78";
+    ctx.fillStyle = "#355f4b";
     ctx.beginPath();
-    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    ctx.arc(avatar.x, avatar.y + 5, 12, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
+    ctx.fillStyle = "#f2a58d";
+    ctx.beginPath();
+    ctx.arc(avatar.x, avatar.y - 5, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#1d2722";
+    ctx.fillRect(avatar.x - 8, avatar.y - 13, 16, 4);
+  };
 
-    particles.forEach((particle) => {
-      ctx.globalAlpha = Math.min(1, particle.life / 20);
-      ctx.fillStyle = particle.color;
-      ctx.fillRect(particle.x, particle.y, 3, 3);
-    });
-    ctx.globalAlpha = 1;
+  const update = () => {
+    let dx = 0;
+    let dy = 0;
+    if (keys.has("ArrowLeft") || keys.has("a")) dx -= 1;
+    if (keys.has("ArrowRight") || keys.has("d")) dx += 1;
+    if (keys.has("ArrowUp") || keys.has("w")) dy -= 1;
+    if (keys.has("ArrowDown") || keys.has("s")) dy += 1;
 
-    if (!running) {
-      ctx.fillStyle = "rgba(8,12,10,.76)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#edf9ed";
-      ctx.textAlign = "center";
-      ctx.font = "700 24px monospace";
-      ctx.fillText(gameOver ? "GAME OVER" : "READY?", canvas.width / 2, canvas.height / 2);
-      ctx.fillStyle = "#91a69b";
-      ctx.font = "10px monospace";
-      ctx.fillText(gameOver ? "Press Play again" : "Press Start game", canvas.width / 2, canvas.height / 2 + 28);
+    if (target) {
+      const distanceX = target.x - avatar.x;
+      const distanceY = target.y - avatar.y;
+      if (Math.abs(distanceX) < 5 && Math.abs(distanceY) < 5) {
+        target = null;
+        openZone(targetZone);
+      } else {
+        dx = Math.abs(distanceX) > 5 ? Math.sign(distanceX) : 0;
+        dy = Math.abs(distanceY) > 5 ? Math.sign(distanceY) : 0;
+      }
+    }
+
+    avatar.x = Math.max(14, Math.min(canvas.width - 14, avatar.x + dx * avatar.speed));
+    avatar.y = Math.max(14, Math.min(canvas.height - 14, avatar.y + dy * avatar.speed));
+
+    const near = getNearZone();
+    if (near) {
+      statusLabel.textContent = `Near ${near.name}`;
+      hint.textContent = "Press E or use the Interact button";
+      if (lastNearby !== near.id) {
+        lastNearby = near.id;
+        openZone(near);
+      }
+    } else {
+      lastNearby = null;
+      statusLabel.textContent = `${explored.size} / 4 zones explored`;
+      hint.textContent = "WASD / arrows · Click a building to walk there";
     }
   };
 
-  const gameLoop = () => {
+  const loop = () => {
+    pulse += .06;
     update();
     draw();
-    window.requestAnimationFrame(gameLoop);
+    window.requestAnimationFrame(loop);
   };
 
   window.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "w", "a", "s", "d", "W", "A", "S", "D"].includes(event.key)) {
       event.preventDefault();
       keys.add(event.key);
+    }
+    if (event.key.toLowerCase() === "e") {
+      const near = getNearZone();
+      if (near) openZone(near);
     }
   });
   window.addEventListener("keyup", (event) => keys.delete(event.key));
 
-  canvas.addEventListener("mousemove", (event) => {
+  canvas.addEventListener("click", (event) => {
     const rect = canvas.getBoundingClientRect();
-    const mouseX = (event.clientX - rect.left) * (canvas.width / rect.width);
-    paddle.x = Math.max(8, Math.min(canvas.width - paddle.width - 8, mouseX - paddle.width / 2));
+    const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (event.clientY - rect.top) * (canvas.height / rect.height);
+    const zone = zones.find((item) => x >= item.x && x <= item.x + item.w && y >= item.y && y <= item.y + item.h);
+    if (!zone) return;
+    targetZone = zone;
+    target = { x: zone.x + zone.w / 2, y: Math.min(canvas.height - 20, zone.y + zone.h + 38) };
   });
 
-  startButton.addEventListener("click", startGame);
-  createBricks();
-  resetBall();
+  campusExplorer.querySelector("[data-campus-interact]").addEventListener("click", () => {
+    const near = getNearZone();
+    if (near) openZone(near);
+  });
+  campusExplorer.querySelectorAll("[data-campus-direction]").forEach((button) => {
+    const keyMap = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
+    const key = keyMap[button.dataset.campusDirection];
+    const press = (event) => { event.preventDefault(); target = null; keys.add(key); };
+    const release = () => keys.delete(key);
+    button.addEventListener("pointerdown", press);
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointerleave", release);
+  });
+  zoneClose.addEventListener("click", () => { zoneCard.hidden = true; });
+
   updateProgress();
-  livesLabel.textContent = "♥ ♥ ♥";
-  gameLoop();
+  loop();
 }
