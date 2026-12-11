@@ -5,9 +5,9 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 ## Pages
 
 - `index.html` — Introduction, profile image, and featured projects
-- `about.html` — Personal information, education, music, and drawing
+- `about.html` — Personal information, 673-point DIM achievement, music, and drawing
 - `projects.html` — Multi-photo galleries for Logic Gates, Hour of Code, and LEGO Mindstorms EV3 projects
-- `resume.html` — Structured CV and interactive gamified campus explorer
+- `resume.html` — Structured CV and warm-themed Brick Breaker achievement arcade
 
 ## Project structure
 
@@ -34,7 +34,7 @@ A responsive personal portfolio built with plain HTML, CSS, and JavaScript. It i
 
 No build tools or dependencies are required. Open `index.html` in a browser, or serve the project directory with any static file server.
 
-The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, personal tabs, and the interactive campus explorer with four achievement badges and the +10 Gamified Resume Master trophy. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
+The shared stylesheet contains responsive layouts and reduced-motion support. JavaScript controls the mobile navigation, personal tabs, and the Brick Breaker arcade with four achievement milestones and the +10 Gamified Bonus trophy. Google Fonts are loaded remotely; system sans-serif fallbacks are included.
 
 ## Customize
 
